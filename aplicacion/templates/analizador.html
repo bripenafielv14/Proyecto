@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analizador de Números</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+}
+
+.contenedor{
+    background:white;
+    width:700px;
+    max-width:90%;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#1e3a8a;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:20px;
+    border:2px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.resultado{
+    margin-top:25px;
+    background:#eff6ff;
+    border-left:5px solid #2563eb;
+    padding:20px;
+    border-radius:10px;
+}
+
+.error{
+    margin-top:20px;
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:15px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>📊 Analizador de Números</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Ingrese números separados por comas</label>
+
+        <input
+            type="text"
+            name="numeros"
+            placeholder="Ejemplo: 5,10,15,20">
+
+        <label>Seleccione una operación</label>
+
+        <select name="opcion">
+            <option value="todos">Todos</option>
+            <option value="suma">Suma</option>
+            <option value="promedio">Promedio</option>
+            <option value="mayor">Número Mayor</option>
+            <option value="menor">Número Menor</option>
+            <option value="par">Números Pares</option>
+            <option value="impar">Números Impares</option>
+            <option value="cuadrado">Cuadrados</option>
+            <option value="cubo">Cubos</option>
+        </select>
+
+        <button type="submit">
+            Analizar
+        </button>
+    </form>
+
+    {% if resultado %}
+    <div class="resultado">
+        <h2>Resultado</h2>
+        <p>{{ resultado }}</p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
